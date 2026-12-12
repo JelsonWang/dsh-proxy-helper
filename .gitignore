@@ -1,0 +1,20 @@
+# Local settings and backups
+.env
+.env.*
+*.undo
+*.tmp
+*.log
+
+# Build and test output
+*.exe
+*.pdb
+*.ico
+*.zip
+test-runs/
+ui-run-*/
+integration-*.txt
+screen-*.png
+.vs/
+bin/
+obj/
+Thumbs.db

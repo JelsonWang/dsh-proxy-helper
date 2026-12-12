@@ -1,0 +1,16 @@
+DSH 代理助手 1.0 源代码
+
+Windows 10 / 11，.NET Framework 4.8，系统自带 csc.exe 和 PowerShell。无需第三方库。
+
+在解压后的文件夹里打开 PowerShell，执行 .\build.ps1 即可生成 DSHProxy.exe。生成的 MakeIcon.exe 和 DSHProxy.ico 只在编译时使用。转发时只需 DSHProxy.exe。
+
+.\build.ps1 -Test
+编译并在源代码目录下的 test-runs 中执行隔离的文件读写、备份与还原测试。此项不联网。
+
+.\build.ps1 -Integration
+在文件测试之后运行界面及网络测试。需有可用的本机 HTTP 或 Mixed 代理，且启动环境不能有冲突的代理变量。测试会验证 api.deepseek.com 的 TLS 连接，另用本机临时监听器模拟非代理服务、认证要求和连接失败。界面测试将 DSH_HOME 和备份目录指向测试用临时目录，不修改正常 DSH 配置。测试会生成界面截图和示例 .env，仅供本机查看。
+
+App.cs 和 Main.xaml 实现窗口、状态提示和操作逻辑。
+Proxy.cs 与 ClientPorts.cs 处理候选地址、连接验证和版本识别。
+EnvFile.cs 处理 DSH 配置、备份、变更检测与还原。
+MakeIcon.cs 生成程序图标。EnvTests.cs 和 TestView.cs 仅用于测试。
